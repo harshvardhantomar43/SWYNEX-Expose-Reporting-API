@@ -1,0 +1,16 @@
+Automated test execution
+Command: python -m unittest discover -s tests -v
+
+test_invalid_constraint_returns_validation_error ... ok
+test_missing_input_returns_service_error ... ok
+test_normal_customer_summary ... ok
+test_unknown_customer_returns_not_found ... ok
+
+Ran 4 tests
+Result: OK (4 passed, 0 failed)
+
+Evidence notes:
+- T01: GET /reports/customers -> HTTP 200; 160 records, 5 customer summaries.
+- T02: Missing input file -> HTTP 503.
+- T03: min_invoices=0 -> HTTP 422.
+- T04: Unknown customer code -> HTTP 404.

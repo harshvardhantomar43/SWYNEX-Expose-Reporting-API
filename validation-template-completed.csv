@@ -1,0 +1,5 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,HTTP 200; 160 records summarized across 5 customers,HTTP 200; record_count=160; customer_count=5; invoice counts sum to 160,PASS,tests/test_api.py::test_normal_customer_summary; test-results.txt
+T02,Missing or empty input,HTTP 503 with clear input-file error,HTTP 503; detail='Input file not found: missing-practice-data.csv',PASS,tests/test_api.py::test_missing_input_returns_service_error; test-results.txt
+T03,Constraint violation,HTTP 422 when min_invoices is below 1,HTTP 422; query validation rejects min_invoices=0,PASS,tests/test_api.py::test_invalid_constraint_returns_validation_error; test-results.txt
+T04,Unknown customer code,HTTP 404 with clear not-found message,HTTP 404; no invoices found for UNKNOWN-CUSTOMER,PASS,tests/test_api.py::test_unknown_customer_returns_not_found; test-results.txt
